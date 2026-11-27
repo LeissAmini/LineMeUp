@@ -25,6 +25,10 @@ struct MatchDetailView: View {
 
                 if let lineup = store.lineups[match.id] {
                     lineupSection(lineup)
+                } else if let message = store.lineupErrors[match.id] {
+                    ErrorView(message: message) {
+                        Task { await store.loadLineup(for: match) }
+                    }
                 } else {
                     ProgressView("Loading lineup...")
                         .padding()
@@ -86,7 +90,6 @@ struct MatchDetailView: View {
             if let starters = side.starters, !starters.isEmpty {
                 if layout == "Pitch" {
                     PitchView(players: starters)
-                        .transition(.opacity)
                 } else {
                     playerList(title: "Starting XI", players: starters)
                 }

@@ -7,6 +7,7 @@ class LineupStore: ObservableObject {
     @Published var matchState: LoadState = .loading
     @Published var matches: [Match] = []
     @Published var lineups: [String: Lineup] = [:]      // match id -> lineup
+    @Published var lineupErrors: [String: String] = [:] // match id -> error message
 
     // favorite teams, saved to UserDefaults every time they change
     @Published var favoriteTeams: [Team] = [] {
@@ -32,8 +33,10 @@ class LineupStore: ObservableObject {
     func loadLineup(for match: Match) async {
         do {
             lineups[match.id] = try await PitchAPI.fetchLineup(matchID: match.id)
+            lineupErrors[match.id] = nil
         } catch {
-            // skip it, the list still works without this lineup
+            // save the message so the detail screen can show it
+            lineupErrors[match.id] = error.localizedDescription
         }
     }
 

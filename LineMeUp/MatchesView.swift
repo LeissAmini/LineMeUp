@@ -45,6 +45,14 @@ struct MatchesView: View {
                 }
             }
         }
+        .overlay {
+            if store.matches(withinDays: daysAhead).isEmpty {
+                Text("No matches in the next \(daysAhead) days.\nYou can show more days in Settings.")
+                    .multilineTextAlignment(.center)
+                    .foregroundStyle(.secondary)
+                    .padding()
+            }
+        }
         .refreshable {
             await loadAll()
         }
