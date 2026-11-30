@@ -24,6 +24,7 @@ struct PitchAPI {
         return response.data
     }
 
+    // turns the API's JSON into structs
     private static var decoder: JSONDecoder {
         let decoder = JSONDecoder()
         decoder.keyDecodingStrategy = .convertFromSnakeCase
@@ -31,6 +32,7 @@ struct PitchAPI {
         return decoder
     }
 
+    // sends the request with the API key
     private static func get(_ path: String) async throws -> Data {
         guard !apiKey.isEmpty, let url = URL(string: baseURL + path) else {
             throw APIError.missingKey
@@ -46,7 +48,7 @@ struct PitchAPI {
     }
 }
 
-// error messages shown to the user
+// error messages shown to the user enum since we only have 2 fixed issues to look for
 enum APIError: LocalizedError {
     case missingKey
     case badStatus(Int)

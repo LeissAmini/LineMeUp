@@ -2,6 +2,7 @@ import SwiftUI
 
 @main
 struct LineMeUpApp: App {
+    // created once and runs the whole time the app is so no data is lost
     @StateObject private var store = LineupStore()
 
     var body: some Scene {
@@ -16,6 +17,7 @@ struct LineMeUpApp: App {
                 SettingsView()
                     .tabItem { Label("Settings", systemImage: "gearshape") }
             }
+            // shares the store with all the screens
             .environmentObject(store)
         }
     }

@@ -1,8 +1,6 @@
 import Foundation
 
-// MARK: - Data from the API
-// the API sends names like home_team, the decoder turns them into homeTeam
-
+// struct because teams never change after getting the infor from API
 struct Team: Codable, Hashable, Identifiable {
     let id: String
     let name: String
@@ -55,8 +53,7 @@ struct Lineup: Codable {
     let away: SideLineup
 }
 
-// the API puts everything inside "data"
-
+// match the shape of the wrapped data
 struct MatchesData: Codable {
     let matches: [Match]
 }
@@ -69,8 +66,7 @@ struct LineupResponse: Codable {
     let data: Lineup
 }
 
-// MARK: - Enums
-
+// Lineup states
 enum LineupStatus {
     case notAnnounced
     case predicted
@@ -93,7 +89,7 @@ enum LineupStatus {
     }
 }
 
-// what the Matches screen should show
+// what the Matches screen shows
 enum LoadState {
     case loading
     case loaded
